@@ -1,0 +1,13 @@
+name: Kafka experiments
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  experiments:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash experiments.sh
+      - if: failure()
+        run: docker compose logs --no-color
